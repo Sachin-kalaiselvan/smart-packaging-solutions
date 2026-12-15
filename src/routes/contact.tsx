@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Reveal } from "@/components/Reveal";
-import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -19,7 +17,6 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const [loading, setLoading] = useState(false);
 
   return (
     <>
@@ -28,7 +25,7 @@ function ContactPage() {
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Contact</span>
           <h1 className="mt-3 font-display text-4xl font-bold text-primary sm:text-5xl">Let's package something great.</h1>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Tell us what you need — we usually respond within 1 business hour.
+            Tell us what you need. Our team can confirm specifications and availability.
           </p>
         </div>
       </section>
@@ -39,44 +36,41 @@ function ContactPage() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                setLoading(true);
-                setTimeout(() => {
-                  setLoading(false);
-                  toast.success("Thanks! We'll get back to you within 1 business hour.");
-                  (e.target as HTMLFormElement).reset();
-                }, 800);
+                const fields = new FormData(e.currentTarget);
+                const message = ["Packaging enquiry", "Name: " + fields.get("name"), "Company: " + fields.get("company"), "Email: " + fields.get("email"), "Phone: " + fields.get("phone"), "Requirements: " + fields.get("msg")].join("\n");
+                window.location.assign("https://wa.me/919964462999?text=" + encodeURIComponent(message));
               }}
               className="rounded-3xl border border-border bg-card p-8 shadow-soft"
             >
               <h2 className="font-display text-2xl font-bold text-primary">Request a quote</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Share your specs and our team will revert with a sample plan.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Share your specs. This opens WhatsApp with your enquiry; review it and press Send there.</p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="name">Full name</Label>
-                  <Input id="name" required placeholder="Your name" />
+                  <Input id="name" name="name" required placeholder="Your name" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="company">Company</Label>
-                  <Input id="company" placeholder="Company / Brand" />
+                  <Input id="company" name="company" placeholder="Company / Brand" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" required placeholder="you@company.com" />
+                  <Input id="email" name="email" type="email" required placeholder="you@company.com" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="phone">Phone</Label>
-                  <Input id="phone" type="tel" placeholder="+91 ..." />
+                  <Input id="phone" name="phone" type="tel" placeholder="+91 ..." />
                 </div>
               </div>
 
               <div className="mt-4 space-y-1.5">
                 <Label htmlFor="msg">Tell us about your packaging needs</Label>
-                <Textarea id="msg" required rows={5} placeholder="Box type, dimensions (L×W×H), quantity, printing requirements…" />
+                <Textarea id="msg" name="msg" required rows={5} placeholder="Box type, dimensions (L×W×H), quantity, printing requirements…" />
               </div>
 
-              <Button type="submit" disabled={loading} size="lg" className="mt-6 w-full bg-gradient-brand text-accent-foreground hover:opacity-90">
-                {loading ? "Sending…" : "Send Enquiry"}
+              <Button type="submit" size="lg" className="mt-6 w-full bg-gradient-brand text-accent-foreground hover:opacity-90">
+                Continue to WhatsApp
               </Button>
             </form>
           </Reveal>
