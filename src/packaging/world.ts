@@ -239,7 +239,7 @@ export function makeJourney(host:HTMLElement):JourneyWorld{
     finished.fold(1,mix(.8,.38,range(f,3.89,4)));finalGroup.rotation.y=-.24+.40*range(f,3.7,4);
     s.key.position.set(center-3.4,6.5,4.8);s.key.target.position.set(center,0,0);s.rim.position.set(center+4,3,-3);s.rim.target.position.set(center,0,0);
     // Avoid drawing distant stages; during a transition both adjacent objects coexist.
-    groups.forEach((g,j)=>g.visible=Math.abs(j-(i+travel))<1.18);
+    groups.forEach((g,j)=>g.visible=Math.abs(j-(i+travel))<.97);
     renderer.render(scene,camera);
   };
   return {render,resize:()=>{s.resize();render(cachedP,cachedX,cachedY)},dispose:()=>s.dispose()};
