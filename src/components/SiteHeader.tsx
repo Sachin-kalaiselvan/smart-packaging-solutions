@@ -22,6 +22,6 @@ export function SiteHeader(){
       <Link to="/contact" className="premium-quote">Get a quote <ArrowUpRight size={17}/></Link>
       <button type="button" className="premium-menu" onClick={()=>setOpen(o=>!o)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open?"Close navigation":"Open navigation"}>{open?<X size={25}/>:<Menu size={25}/>}</button>
     </div>
-    {open&&<nav className="premium-mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">{nav.map(n=><Link key={n.label} to={n.to} hash={"hash" in n?n.hash:undefined} onClick={()=>setOpen(false)}>{n.label}<ArrowUpRight size={17}/></Link>)}<Link to="/contact" className="premium-quote" onClick={()=>setOpen(false)}>Get a quote <ArrowUpRight size={17}/></Link></nav>}
+    {open&&<nav className="premium-mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">{nav.map(n=><Link key={n.label} to={n.to} hash={"hash" in n?n.hash:undefined} onClick={()=>setOpen(false)}>{n.label}<ArrowUpRight size={17}/></Link>)}<a href="https://wa.me/919964462999?text=Hello%20Smart%20Packaging%20Solutions%2C%20I%20would%20like%20a%20quotation." target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}>Chat on WhatsApp <ArrowUpRight size={17}/></a><Link to="/contact" className="premium-quote" onClick={()=>setOpen(false)}>Get a quote <ArrowUpRight size={17}/></Link></nav>}
   </header>;
 }

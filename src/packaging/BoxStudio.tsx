@@ -72,7 +72,7 @@ export default function BoxStudio(){
   finally{setDownloading(false)}
  };
  return <section id="box-lab" className="lab3 v3-wrap">
-  <div className="v3-section-heading"><div><p className="v3-kicker dark"><span/> DESIGN YOUR PACKAGING</p><h2>Make the box<br/><em>work for you.</em></h2></div><p>Configure a carton concept in real time. Adjust the size, board, format and artwork, then download your brief or send it to our team.</p></div>
+  <div className="v3-section-heading"><div><p className="v3-kicker dark"><span/> DESIGN YOUR PACKAGING</p><h2>Make the box <em>work for you.</em></h2></div><p>Configure a carton concept in real time. Adjust the size, board, format and artwork, then download your brief or send it to our team.</p></div>
   <div className="lab3-grid">
    <Preview spec={spec} opened={opened} angle={angle} setAngle={setAngle} reset={()=>setAngle({yaw:-.28,pitch:.25})}/>
    <div className="lab3-controls">

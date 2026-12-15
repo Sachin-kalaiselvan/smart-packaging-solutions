@@ -13,7 +13,7 @@ export default function Industries(){
  const [i,setI]=useState(0);const sector=sectors[i];
  return <section id="industries" className="v3-industries">
   <div className="v3-wrap">
-   <div className="v3-section-heading"><div><p className="v3-kicker dark"><span/> INDUSTRIES &amp; APPLICATIONS</p><h2>One material.<br/><em>Many journeys.</em></h2></div><p>Packaging needs change with the product. Explore applications and start a conversation about the demands of your industry.</p></div>
+   <div className="v3-section-heading"><div><p className="v3-kicker dark"><span/> INDUSTRIES &amp; APPLICATIONS</p><h2>One material. <em>Many journeys.</em></h2></div><p>Packaging needs change with the product. Explore applications and start a conversation about the demands of your industry.</p></div>
    <div className="v3-sector-tabs" role="group" aria-label="Choose an industry">{sectors.map((s,n)=><button key={s.name} aria-pressed={n===i} onClick={()=>setI(n)}>{s.name}</button>)}</div>
    <article className="v3-sector-panel" key={sector.name}>
     <div className="v3-sector-visual"><img src={"/cinematic/industry-"+sector.image+".webp"} loading="lazy" alt={"Illustrative "+sector.name+" corrugated packaging concept"}/><span>ILLUSTRATIVE APPLICATION</span></div>

@@ -166,3 +166,34 @@
 }
 .editorial-caption{position:absolute;right:80px;bottom:20px;font-size:10px;color:#e2e7d9;z-index:2;text-shadow:0 1px 6px #000}
 @media(max-width:760px){.editorial-caption{right:24px;top:15px;bottom:auto}}
+
+/* Align interior-page layouts with the homepage and compact their vertical rhythm. */
+.cinema-wrap,.range-photo{width:min(var(--sps-content),calc(100% - 2 * var(--sps-gutter)))}
+.editorial-hero{min-height:440px;height:clamp(440px,62svh,645px)}
+.editorial-title h1{font-size:clamp(49px,6.2vw,92px);max-width:710px;line-height:1.02}
+.editorial-title>p:not(.cinema-kicker){font-size:17px;max-width:500px}
+.editorial-caption{right:max(var(--sps-gutter),calc((100% - var(--sps-content)) / 2))}
+.editorial-body{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(25px,5vw,68px);padding-block:66px}
+.editorial-body>h2{font-size:clamp(38px,4.3vw,65px);text-wrap:balance}
+.editorial-list article{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.editorial-cta{padding:52px 0}
+.editorial-cta h2{font-size:clamp(44px,5.4vw,72px)}
+.quote-page .quote-hero{padding:56px 0}
+.quote-page .quote-hero h1{font-size:clamp(46px,6vw,88px);max-width:800px;text-wrap:balance}
+.quote-page .quote-form-section{padding:44px 0 60px}
+@media(max-width:800px){
+ .editorial-hero{height:auto;min-height:445px;align-items:end}
+ .editorial-title{padding:50px 0 34px}
+ .editorial-title h1{font-size:clamp(40px,9.8vw,62px);margin-bottom:14px;max-width:100%}
+ .editorial-title>p:not(.cinema-kicker){font-size:15px;line-height:1.5;margin-bottom:18px}
+ .editorial-caption{top:14px;right:var(--sps-gutter);bottom:auto}
+ .editorial-body{grid-template-columns:1fr;gap:22px;padding-block:42px}
+ .editorial-list article{grid-template-columns:1fr;gap:8px;padding:17px 0}
+ .editorial-cta{padding:42px 0}
+ .editorial-cta>.cinema-wrap{display:grid;gap:16px;align-items:start}
+ .editorial-cta .cinema-btn{justify-self:start;margin-top:0}
+ .quote-page .quote-hero{padding:40px 0}
+ .quote-page .quote-hero h1{font-size:clamp(39px,10vw,62px)}
+ .quote-page .quote-hero p:not(.cinema-kicker){font-size:16px;margin-top:15px}
+ .quote-page .quote-form-section{padding:28px 0 42px}
+}

@@ -34,7 +34,7 @@ something great.</h1>
       </section>
 
       <section className="quote-form-section">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
+        <div className="sps-container grid gap-6 lg:grid-cols-5 lg:gap-10">
           <Reveal className="lg:col-span-3">
             <form
               onSubmit={(e) => {
