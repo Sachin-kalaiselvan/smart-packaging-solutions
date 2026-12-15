@@ -7,8 +7,6 @@ import {
 } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ChatBot } from "@/components/ChatBot";
-import { SampleRequestForm } from "@/components/SampleRequestForm";
 import { Toaster } from "@/components/ui/sonner";
 
 import "../styles.css";
@@ -99,8 +97,6 @@ function RootComponent() {
         </main>
 
         <SiteFooter />
-        <ChatBot />
-        <SampleRequestForm />
         <Toaster richColors position="top-center" />
 
         <a
