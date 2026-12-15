@@ -19,8 +19,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/80 backdrop-blur-lg">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-3 group">
-          <img src={logo} alt="Smart Packaging Solutions" className="h-12 w-12 rounded-full object-cover ring-2 ring-accent/30 transition-transform group-hover:scale-105" />
-          <div className="hidden sm:block leading-tight">
+          <img src={logo} alt="Smart Packaging Solutions" className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-accent/30 transition-transform group-hover:scale-105" />
+          <div className="leading-tight">
             <div className="font-display text-base font-bold text-primary">SMART</div>
             <div className="text-[10px] font-semibold tracking-[0.18em] text-accent">PACKAGING SOLUTIONS</div>
           </div>
@@ -47,9 +47,9 @@ export function SiteHeader() {
             </Button>
           </Link>
           <button
-            className="md:hidden rounded-md p-2 text-foreground"
+            className="md:hidden min-h-11 min-w-11 rounded-md p-2 text-foreground"
             onClick={() => setOpen(!open)}
-            aria-label="Menu"
+            aria-label="Toggle navigation" aria-expanded={open} aria-controls="mobile-navigation"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -57,7 +57,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-border/60 bg-background">
+        <div id="mobile-navigation" className="md:hidden border-t border-border/60 bg-background">
           <div className="flex flex-col px-4 py-3">
             {nav.map((n) => (
               <Link
