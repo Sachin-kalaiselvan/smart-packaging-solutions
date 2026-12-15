@@ -1,51 +1,159 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowRight, ArrowLeft, Box, Layers, Printer, PackageCheck } from "lucide-react";
-import heroBoxes from "@/assets/hero-boxes.jpg";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react";
+import "./cinematic.css";
 
 export const Route = createFileRoute("/")({
-  head: () => ({meta: [{title:"Smart Packaging Solutions | Corrugated Boxes in Bengaluru"},{name:"description",content:"Custom corrugated shipping boxes, printed cartons and packaging enquiries in Bengaluru. Explore the reel-to-box process and request a specification-based quotation."}]}),
+  head: () => ({ meta: [
+    {title:"Smart Packaging Solutions | Engineered Corrugated Packaging, Bengaluru"},
+    {name:"description",content:"Custom corrugated cartons, printed packaging and die-cut formats in Bengaluru. Explore corrugated engineering and build your packaging brief."},
+  ]}),
   component: HomePage,
 });
 
-const stages = [
-  {title:"Paper selection", detail:"Kraft liner and fluting medium are selected to suit the intended board specification, load and transit conditions."},
-  {title:"Flute formation", detail:"The fluting medium passes through heated corrugating rolls. Its wave shape creates the structure between the liners."},
-  {title:"Board formation", detail:"Adhesive bonds the flute tips to the liners. Multiple single-face layers can be combined for double-wall board."},
-  {title:"Printing and cutting", detail:"Sheets are printed, scored, slotted or die-cut according to the approved dimensions and artwork."},
-  {title:"Folding and dispatch", detail:"The blank is folded and joined, then cartons are checked, bundled and prepared for dispatch."},
+const asset=(name:string)=>"/cinematic/"+name+".webp";
+const chapters=[
+  { image:"reels", label:"01 / The material", title:"It begins with paper.", detail:"Kraft liner and fluting medium are selected around the weight, handling and journey of your product." },
+  { image:"flute", label:"02 / The structure", title:"Strength has a shape.", detail:"Fluted paper bonded between liners creates a lightweight structure. Board construction and grade determine how it performs." },
+  { image:"conversion", label:"03 / The conversion", title:"Made to protect.", detail:"Printing, scoring, cutting and joining turn a sheet into a carton engineered around your product." },
 ];
-
-function ProcessView({stage}:{stage:number}) {
-  return <svg viewBox="0 0 640 360" className="block w-full" role="img" aria-label={stages[stage].title+" illustration"}>
-    <defs><linearGradient id="kraft" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#e5b97b"/><stop offset="1" stopColor="#966337"/></linearGradient><linearGradient id="steel"><stop stopColor="#24364b"/><stop offset=".5" stopColor="#b1bcc1"/><stop offset="1" stopColor="#35475a"/></linearGradient><radialGradient id="light"><stop stopColor="#284450"/><stop offset="1" stopColor="#0e2030"/></radialGradient></defs>
-    <rect width="640" height="360" rx="16" fill="url(#light)"/>
-    {Array.from({length:9},(_,i)=><path key={i} d={`M0 ${246+i*13} L640 ${246+i*13}`} stroke="#d9e6df" opacity=".08"/>)}
-    <ellipse cx="320" cy="290" rx="220" ry="32" fill="#071019" opacity=".45"/>
-    {stage===0&&<g><path d="M190 100h200v150H190z" fill="url(#kraft)"/><ellipse cx="390" cy="175" rx="48" ry="75" fill="#ad7846"/><ellipse cx="190" cy="175" rx="48" ry="75" fill="#d9a76d"/>{Array.from({length:9},(_,i)=><ellipse key={i} cx="190" cy="175" rx={44-i*4} ry={70-i*6} stroke="#92633f" strokeWidth="1.6" fill="none"/>)}<ellipse cx="190" cy="175" rx="10" ry="16" fill="#263746"/><path d="M390 249 L490 284 563 252 430 207z" fill="#d7a66c" stroke="#e8c38a"/></g>}
-    {stage===1&&<g><path d="M45 200 208 200" stroke="#d6a66c" strokeWidth="12"/>{[142,225].map(y=><g key={y}><rect x="230" y={y-35} width="188" height="70" rx="8" fill="url(#steel)"/><ellipse cx="418" cy={y} rx="31" ry="35" fill="#6e8591"/><ellipse cx="418" cy={y} rx="12" ry="14" fill="#182d3b"/>{Array.from({length:11},(_,i)=><path key={i} d={`M${240+i*15} ${y-31}v62`} stroke="#1b2b39" opacity=".35"/>)}</g>)}<path d={"M209 184 "+Array.from({length:12},()=> "q8 -25 16 0t16 0").join(" ")} stroke="#eac28b" strokeWidth="8" fill="none"/><path d="M85 90h100M85 266h100" stroke="#718d96" strokeWidth="2" strokeDasharray="5 6"/></g>}
-    {stage===2&&<g><polygon points="95,142 430,142 550,92 215,92" fill="#e6bb81"/><polygon points="95,217 430,217 550,167 215,167" fill="#b77c45"/><path d={"M95 180 "+Array.from({length:14},()=> "q6 -37 12 0t12 0").join(" ")} stroke="#e3a85f" strokeWidth="11" fill="none"/><path d="M95 142h335v10H95zM95 217h335v10H95z" fill="#e8bf82"/><path d="M430 142l120-50v10l-120 50zm0 75 120-50v10l-120 50z" fill="#b4824c"/><text x="320" y="278" fill="#d4e4df" fontSize="14" textAnchor="middle">Illustrated single-wall board</text></g>}
-    {stage===3&&<g transform="translate(140 55)"><path d="M30 70h80V20h100v50h100V20h70v50h30v145h-30v50h-70v-50H210v50H110v-50H30z" fill="url(#kraft)" stroke="#f6d398" strokeWidth="2"/><path d="M110 70v145M210 70v145M310 70v145M380 70v145M30 70h350M30 215h350" stroke="#684c36" strokeDasharray="7 6" strokeWidth="2"/><rect x="231" y="113" width="59" height="52" rx="4" stroke="#20443d" strokeWidth="3" fill="none"/><path d="M242 152l17-27 20 27" stroke="#20443d" strokeWidth="3" fill="none"/></g>}
-    {stage===4&&<g>{[[0,0],[118,0],[236,0],[59,-91],[177,-91]].map(([x,y],i)=><g key={i} transform={`translate(${122+x},${172+y})`}><polygon points="0,32 61,0 123,30 60,62" fill="#e1b276" stroke="#986a3f"/><polygon points="0,32 60,62 60,132 0,100" fill="#b47c42" stroke="#85562f"/><polygon points="60,62 123,30 123,100 60,132" fill="#956032" stroke="#784721"/><path d="M30 16l62 30" stroke="#eace9c" strokeWidth="8"/></g>)}</g>}
-    <text x="24" y="33" fill="#b9d0c4" fontSize="12" letterSpacing="2">MATERIAL JOURNEY / 0{stage+1}</text>
-  </svg>
+const clamp=(n:number,min=0,max=1)=>Math.max(min,Math.min(max,n));
+function Hero(){
+  const scene=useRef<HTMLElement>(null);
+  const onMove=(e:PointerEvent<HTMLElement>)=>{
+    if(e.pointerType!=="mouse"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const r=e.currentTarget.getBoundingClientRect();
+    scene.current?.style.setProperty("--mx",((e.clientX-r.left)/r.width-.5)*16+"px");
+    scene.current?.style.setProperty("--my",((e.clientY-r.top)/r.height-.5)*12+"px");
+  };
+  useEffect(()=>{
+    const update=()=>scene.current?.style.setProperty("--hero-scroll",Math.min(window.scrollY,700)*.17+"px");
+    window.addEventListener("scroll",update,{passive:true});update();return()=>window.removeEventListener("scroll",update);
+  },[]);
+  return <section className="sps-hero" ref={scene} onPointerMove={onMove} onPointerLeave={()=>{scene.current?.style.setProperty("--mx","0px");scene.current?.style.setProperty("--my","0px")}}>
+    <picture><source media="(max-width: 760px)" srcSet={asset("hero-mobile")}/><img className="hero-plate" src={asset("hero")} alt="Conceptual studio photograph of an open, floating corrugated carton" fetchPriority="high" width={1672} height={941}/></picture>
+    <div className="hero-shade"/>
+    <div className="hero-content cinema-wrap">
+      <p className="cinema-kicker"><span/> CORRUGATED PACKAGING · BENGALURU</p>
+      <h1>More than<br/>a <i>box.</i></h1>
+      <p className="hero-intro">Engineered to protect. Made around what you ship.<br className="desktop-break"/> Custom corrugated packaging for business.</p>
+      <div className="hero-actions"><Link to="/contact" className="cinema-btn lime">Request a quote <ArrowUpRight size={19}/></Link><a className="cinema-text-link" href="#journey">Explore the science <ArrowDownRight size={19}/></a></div>
+    </div>
+    <div className="hero-bottom cinema-wrap"><a href="#journey" className="scroll-cue"><span><ArrowDown size={18}/></span> Scroll to explore</a></div>
+  </section>
 }
-
+function Journey(){
+  const ref=useRef<HTMLElement>(null), sticky=useRef<HTMLDivElement>(null), [active,setActive]=useState(0);
+  const [reduced,setReduced]=useState(false);
+  
+  useEffect(()=>{
+    const media=window.matchMedia("(prefers-reduced-motion: reduce)");
+    let pending=0;
+    const update=()=>{
+      pending=0; const el=ref.current, pin=sticky.current;if(!el||!pin)return;
+      const rect=el.getBoundingClientRect();
+      document.body.classList.toggle("sps-journey-active",rect.top<=76&&rect.bottom>=window.innerHeight-12);
+      if(media.matches)return;
+      const distance=el.offsetHeight-pin.offsetHeight;
+      const p=clamp((76-el.getBoundingClientRect().top)/Math.max(distance,1)); 
+      const frame=p*2, idx=Math.round(frame);
+      setActive(old=>old===idx?old:idx);
+      pin.style.setProperty("--journey-progress",String(p));
+      const layers=pin.querySelectorAll<HTMLElement>(".journey-plate");
+      layers.forEach((node,i)=>{
+        const delta=Math.abs(frame-i);
+        node.style.opacity=String(clamp(1-delta));
+        node.style.transform="scale("+(1.035+delta*.09+p*.055)+") translateX("+((frame-i)*-2)+"%)";
+      });
+    };
+    const queue=()=>{if(!pending)pending=requestAnimationFrame(update)};
+    const motion=()=>{setReduced(media.matches);queue()};
+    motion();window.addEventListener("scroll",queue,{passive:true});window.addEventListener("resize",queue);media.addEventListener("change",motion);queue();
+    return()=>{document.body.classList.remove("sps-journey-active");cancelAnimationFrame(pending);window.removeEventListener("scroll",queue);window.removeEventListener("resize",queue);media.removeEventListener("change",motion)};
+  },[]);
+  const go=(i:number)=>{
+    if(reduced){setActive(i);return}
+    const el=ref.current,pin=sticky.current;if(!el||!pin)return;
+    window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-76+(el.offsetHeight-pin.offsetHeight)*i/2,behavior:"smooth"});
+  };
+  return <section id="journey" className="journey-section" ref={ref}>
+    <div className="journey-pin" ref={sticky}>
+      <div className="journey-visual">
+        {chapters.map((c,i)=><img key={c.image+"-"+i} className="journey-plate" src={asset(c.image)} alt="" aria-hidden="true" style={{opacity:reduced?(active===i?1:0):(i===0?1:0)}} loading="eager" width={1600} height={900}/>)}
+      </div>
+      <div className="journey-gradient"/>
+      <div className="cinema-wrap journey-inner">
+        <div className="journey-heading"><p className="cinema-kicker"><span/> FROM PAPER TO PACKAGING</p><span className="journey-count">0{active+1}<small> / 03</small></span></div>
+        <div className="journey-story" key={active}>
+          <p className="chapter-name">{chapters[active].label}</p>
+          <h2>{chapters[active].title}</h2>
+          <p>{chapters[active].detail}</p>
+        </div>
+        <div className="journey-controls">
+          <div className="chapter-tabs" role="group" aria-label="Manufacturing chapters">{chapters.map((c,i)=><button type="button" key={c.label} aria-pressed={i===active} onClick={()=>go(i)}><span className="tab-track"/>{c.label.split(" / ")[1]}</button>)}</div>
+          <span className="journey-note">Illustrative manufacturing scenes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+type BoxStyle=CSSProperties & Record<string,string|number>;
+function BoxLab(){
+  const [length,setLength]=useState(400),[width,setWidth]=useState(300),[height,setHeight]=useState(250),[ply,setPly]=useState("5"),[opened,setOpened]=useState(true);
+  const [angle,setAngle]=useState({x:-22,y:-35});
+  const start=useRef<{x:number;y:number;rx:number;ry:number}|null>(null);
+  const highest=Math.max(length,width,height);
+  const scale=230/highest;
+  const vars:BoxStyle={"--bw":length*scale+"px","--bd":width*scale+"px","--bh":height*scale+"px","--rx":angle.x+"deg","--ry":angle.y+"deg","--flap-angle":opened?"-35deg":"90deg","--flap-side":opened?"-42deg":"89deg","--edge":ply==="3"?"2px":ply==="5"?"4px":"6px"};
+  const onDown=(e:PointerEvent<HTMLDivElement>)=>{
+    if(e.pointerType==="touch")return;
+    e.currentTarget.setPointerCapture(e.pointerId);start.current={x:e.clientX,y:e.clientY,rx:angle.x,ry:angle.y};
+  };
+  const onMove=(e:PointerEvent<HTMLDivElement>)=>{if(!start.current)return;setAngle({x:clamp(start.current.rx-(e.clientY-start.current.y)*.35,-75,25),y:start.current.ry+(e.clientX-start.current.x)*.5})};
+  const spec=`Corrugated carton enquiry: ${length} × ${width} × ${height} mm (L × W × H), ${ply}-ply. Please confirm suitable board grade, strength, MOQ and quotation. Quantity: `;
+  return <section id="box-lab" className="boxlab-section">
+    <div className="cinema-wrap">
+      <div className="section-intro"><div><p className="cinema-kicker dark"><span/> THE BOX LAB</p><h2>Make it <i>yours.</i></h2></div><p>Start with the dimensions of your product. Explore a carton in three dimensions and send your specification to our team.</p></div>
+      <div className="lab-grid">
+        <div className="lab-visual" style={vars}>
+          <div className="lab-top"><span>RSC CARTON / CONCEPT MODEL</span><span>{ply} PLY</span></div>
+          <div className="box-view" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={()=>start.current=null} onPointerCancel={()=>start.current=null} onLostPointerCapture={()=>start.current=null} role="img" aria-label={`Interactive ${length} by ${width} by ${height} millimetre carton concept, ${ply} ply`}>
+            <div className="box-shadow"/>
+            <div className="carton">
+              <div className="carton-face carton-front"><span>SMART<br/><small>PACKAGING SOLUTIONS</small></span></div><div className="carton-face carton-back"/><div className="carton-face carton-left"/><div className="carton-face carton-right"/><div className="carton-face carton-bottom"/>
+              <div className="carton-flap flap-front"/><div className="carton-flap flap-back"/><div className="carton-flap flap-left"/><div className="carton-flap flap-right"/>
+            </div>
+          </div>
+          <div className="lab-bottom"><div className="rotation-controls"><button type="button" aria-label="Rotate carton left" onClick={()=>setAngle(a=>({...a,y:a.y-45}))}><ArrowLeft size={17}/></button><button type="button" aria-label="Reset carton rotation" onClick={()=>setAngle({x:-22,y:-35})}><RotateCcw size={17}/></button><button type="button" aria-label="Rotate carton right" onClick={()=>setAngle(a=>({...a,y:a.y+45}))}><ArrowRight size={17}/></button></div><span>DRAG TO ROTATE</span><button type="button" className="flap-toggle" onClick={()=>setOpened(o=>!o)}>{opened?"Close box":"Open box"}</button></div>
+        </div>
+        <div className="lab-spec">
+          <h3>Configure your carton</h3>
+          <p>Internal dimensions (mm)</p>
+          {[[ "Length",length,setLength],["Width",width,setWidth],["Height",height,setHeight]].map(([label,value,set])=><label className="dimension" key={String(label)}><span>{String(label)} <output>{Number(value)} mm</output></span><input type="range" min={100} max={600} step={10} value={Number(value)} onChange={e=>(set as (n:number)=>void)(Number(e.target.value))}/></label>)}
+          <fieldset className="ply-options"><legend>Board construction</legend>{["3","5","7"].map(p=><button key={p} type="button" aria-pressed={p===ply} onClick={()=>setPly(p)}>{p}-ply</button>)}</fieldset>
+          <p className="lab-disclaimer">Concept preview, not a structural calculation. Final board grade, strength and availability are confirmed with your enquiry.</p>
+          <a href={"/contact?spec="+encodeURIComponent(spec)} className="cinema-btn ink">Request this specification <ArrowUpRight size={18}/></a>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+const applications=[
+  ["Shipping cartons","Regular slotted boxes for distribution and transit."],
+  ["Die-cut mailers & inserts","Custom shapes for presentation and fit."],
+  ["Printed packaging","Artwork-led packaging that carries your brand."],
+];
 function HomePage(){
- const [stage,setStage]=useState(0);
- return <>
-  <section className="overflow-hidden bg-[#102535] text-white">
-    <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-24">
-      <div><p className="mb-5 text-xs font-semibold uppercase tracking-[.23em] text-[#b8dca7]">Smart Packaging Solutions · Bengaluru</p><h1 className="font-display text-5xl font-semibold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl">Built around<br/>what you ship.</h1><p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">Corrugated cartons and custom packaging, specified around your product, handling and distribution needs. Share your dimensions, board grade, quantity and artwork for a tailored quotation.</p><div className="mt-8 flex flex-wrap gap-3"><Link to="/contact" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#c6e7b4] px-6 py-3 font-semibold text-[#102535]">Request a quotation <ArrowRight size={18}/></Link><a href="#process" className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 py-3">Explore the process</a></div></div>
-      <figure><img src={heroBoxes} alt="Illustration of stacked corrugated cartons" className="aspect-[4/3] w-full rounded-2xl object-cover" width={1600} height={1200}/><figcaption className="mt-3 text-xs text-white/60">Packaging illustration. Final materials and specifications are agreed against your enquiry.</figcaption></figure>
-    </div>
-  </section>
-  <section id="process" className="scroll-mt-24 px-5 py-16 sm:px-8 lg:py-24">
-    <div className="mx-auto max-w-7xl"><p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">The material journey</p><h2 className="mt-3 font-display text-4xl font-semibold text-primary sm:text-5xl">From a reel to a finished box.</h2><p className="mt-4 max-w-2xl text-muted-foreground">Explore how corrugated packaging takes shape. This interactive illustration explains a typical manufacturing sequence, not a representation of the client's actual equipment.</p>
-      <div className="mt-9 grid items-start gap-8 lg:grid-cols-[1.4fr_1fr]"><ProcessView stage={stage}/><div><div className="grid grid-cols-5 gap-2">{stages.map((s,i)=><button key={s.title} type="button" aria-label={s.title} aria-pressed={stage===i} onClick={()=>setStage(i)} className={`min-h-12 rounded-lg border text-sm font-semibold ${i===stage?"bg-primary text-primary-foreground":"bg-card text-primary"}`}>0{i+1}</button>)}</div><div className="mt-7 min-h-40" aria-live="polite"><p className="text-xs tracking-widest text-muted-foreground">STEP 0{stage+1} / 05</p><h3 className="mt-3 font-display text-3xl font-semibold text-primary">{stages[stage].title}</h3><p className="mt-3 leading-relaxed text-muted-foreground">{stages[stage].detail}</p></div><div className="mt-5 flex gap-3"><button type="button" disabled={stage===0} onClick={()=>setStage(i=>i-1)} className="flex min-h-12 items-center gap-2 rounded-full border px-4 disabled:opacity-40"><ArrowLeft size={16}/> Back</button><button type="button" disabled={stage===4} onClick={()=>setStage(i=>i+1)} className="flex min-h-12 items-center gap-2 rounded-full bg-primary px-5 text-white disabled:opacity-40">Next <ArrowRight size={16}/></button></div></div></div>
-    </div>
-  </section>
-  <section className="bg-secondary/50 px-5 py-16 sm:px-8"><div className="mx-auto max-w-7xl"><p className="text-xs font-semibold uppercase tracking-widest text-accent">Packaging range</p><h2 className="mt-3 font-display text-4xl font-semibold text-primary">Choose by application.</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{[{icon:Box,title:"Shipping cartons",desc:"Regular slotted boxes sized to your products."},{icon:Layers,title:"Multi-wall board",desc:"Discuss 3-ply, 5-ply or 7-ply construction and strength requirements."},{icon:Printer,title:"Printed packaging",desc:"Artwork and print requirements agreed before production."},{icon:PackageCheck,title:"Die-cut formats",desc:"Custom mailers, inserts and box styles based on your brief."}].map(p=><article key={p.title} className="rounded-xl border bg-card p-6"><p.icon className="mb-6 text-accent" size={28}/><h3 className="font-display text-xl font-semibold text-primary">{p.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.desc}</p></article>)}</div><Link to="/products" className="mt-7 inline-flex items-center gap-2 font-semibold text-primary">View product enquiries <ArrowRight size={17}/></Link></div></section>
-  <section className="px-5 py-16 sm:px-8"><div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-2"><div><h2 className="font-display text-4xl font-semibold text-primary">Get a quote that fits the box.</h2><p className="mt-4 text-muted-foreground">Pricing depends on dimensions, paper grade, ply, print, order quantity and delivery requirements. Send your current specification or a sample for discussion.</p><Link to="/contact" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white">Send your requirements <ArrowRight size={18}/></Link></div><div className="space-y-4">{[["What dimensions do I need?","Provide internal length × width × height and the product weight."],["Which board grade should I choose?","Share stacking, transport and moisture conditions. Board grade and strength can then be specified."],["Can I request printed boxes?","Include artwork, print colours and order volume. Availability and proof approval are confirmed during quotation."]].map(([q,a])=><details key={q} className="rounded-xl border p-5"><summary className="cursor-pointer font-semibold text-primary">{q}</summary><p className="mt-3 text-sm text-muted-foreground">{a}</p></details>)}</div></div></section>
- </>;
+  return <div className="cinematic-home">
+    <Hero/>
+    <section className="manifesto"><div className="cinema-wrap manifesto-inner"><p className="cinema-kicker dark"><span/> THE PURPOSE OF PACKAGING</p><div><h2>Every product has a journey.<br/><em>Protect it.</em></h2><p>From the first pack-out to the final delivery, the right carton makes a difference. We work with your requirements to specify dimensions, board construction and finishing for the way your product travels.</p></div></div></section>
+    <Journey/>
+    <BoxLab/>
+    <section className="range-section" id="packaging">
+      <div className="cinema-wrap range-intro"><div><p className="cinema-kicker dark"><span/> PACKAGING SOLUTIONS</p><h2>Form meets<br/>function.</h2></div><Link to="/products" className="cinema-text-link dark">Explore products <ArrowUpRight size={18}/></Link></div>
+      <figure className="range-photo"><img src={asset("product")} alt="Concept product photograph of a shipping carton, die-cut mailer and printed carton" loading="lazy" width={1600} height={900}/></figure>
+      <div className="cinema-wrap range-labels">{applications.map(([title,description])=><Link to="/products" key={title}><div><h3>{title}</h3><p>{description}</p></div><ArrowUpRight size={20}/></Link>)}</div>
+    </section>
+    <section className="closing-section"><div className="cinema-wrap closing-inner"><div><p className="cinema-kicker"><span/> LET'S TALK PACKAGING</p><h2>What will<br/>you ship <i>next?</i></h2></div><div><p>Share the product, dimensions, order volume and destination. Let’s discuss a packaging solution built around them.</p><Link to="/contact" className="cinema-btn lime">Start an enquiry <ArrowUpRight size={19}/></Link><p className="closing-location">Bengaluru, Karnataka · India</p></div></div></section>
+  </div>
 }

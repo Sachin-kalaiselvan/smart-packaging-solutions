@@ -1,36 +1,39 @@
+import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import "./cinematic.css";
 import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — Smart Packaging Solutions" },
-      { name: "description", content: "Get a free quote on custom carton boxes, corrugated packaging and printed mono cartons. Bengaluru-based, pan-India delivery." },
+      { name: "description", content: "Get a free quote on custom carton boxes, corrugated packaging and printed mono cartons. Based in Bengaluru." },
     ],
   }),
   component: ContactPage,
 });
 
 function ContactPage() {
+  const [requirements,setRequirements]=useState("");
+  useEffect(()=>{const spec=new URLSearchParams(window.location.search).get("spec");if(spec)setRequirements(spec.slice(0,1000));},[]);
 
   return (
-    <>
-      <section className="bg-gradient-hero py-20 sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Contact</span>
-          <h1 className="mt-3 font-display text-4xl font-bold text-primary sm:text-5xl">Let's package something great.</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Tell us what you need. Our team can confirm specifications and availability.
-          </p>
+    <div className="quote-page">
+      <section className="quote-hero">
+        <div className="cinema-wrap">
+          <p className="cinema-kicker"><span/> START AN ENQUIRY</p>
+          <h1>Let’s package
+something great.</h1>
+          <p>Tell us what you need. Our team can confirm specifications and availability.</p>
         </div>
       </section>
 
-      <section className="py-20">
+      <section className="quote-form-section">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
           <Reveal className="lg:col-span-3">
             <form
@@ -40,7 +43,7 @@ function ContactPage() {
                 const message = ["Packaging enquiry", "Name: " + fields.get("name"), "Company: " + fields.get("company"), "Email: " + fields.get("email"), "Phone: " + fields.get("phone"), "Requirements: " + fields.get("msg")].join("\n");
                 window.location.assign("https://wa.me/919964462999?text=" + encodeURIComponent(message));
               }}
-              className="rounded-3xl border border-border bg-card p-8 shadow-soft"
+              className="rounded-none border border-border bg-card p-5 sm:p-8 shadow-soft"
             >
               <h2 className="font-display text-2xl font-bold text-primary">Request a quote</h2>
               <p className="mt-1 text-sm text-muted-foreground">Share your specs. This opens WhatsApp with your enquiry; review it and press Send there.</p>
@@ -66,10 +69,10 @@ function ContactPage() {
 
               <div className="mt-4 space-y-1.5">
                 <Label htmlFor="msg">Tell us about your packaging needs</Label>
-                <Textarea id="msg" name="msg" required rows={5} placeholder="Box type, dimensions (L×W×H), quantity, printing requirements…" />
+                <Textarea id="msg" name="msg" required rows={5} value={requirements} onChange={e=>setRequirements(e.target.value)} placeholder="Box type, dimensions (L×W×H), quantity, printing requirements…" />
               </div>
 
-              <Button type="submit" size="lg" className="mt-6 w-full bg-gradient-brand text-accent-foreground hover:opacity-90">
+              <Button type="submit" size="lg" className="mt-6 w-full bg-primary text-primary-foreground hover:opacity-90">
                 Continue to WhatsApp
               </Button>
             </form>
@@ -89,14 +92,14 @@ function ContactPage() {
           </Reveal>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
 function InfoCard({ icon: Icon, title, body }: { icon: React.ComponentType<{ className?: string }>; title: string; body: React.ReactNode }) {
   return (
-    <div className="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-brand text-accent-foreground">
+    <div className="flex gap-4 rounded-none border border-border bg-card p-5 shadow-soft">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
         <Icon className="h-5 w-5" />
       </div>
       <div>
@@ -106,3 +109,4 @@ function InfoCard({ icon: Icon, title, body }: { icon: React.ComponentType<{ cla
     </div>
   );
 }
+
