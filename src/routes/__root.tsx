@@ -7,8 +7,6 @@ import {
 } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ChatBot } from "@/components/ChatBot";
-import { SampleRequestForm } from "@/components/SampleRequestForm";
 import { Toaster } from "@/components/ui/sonner";
 
 import "../styles.css";
@@ -41,7 +39,7 @@ function ErrorComponent({
   error,
   reset,
 }: {
-  error: Error;
+  error: unknown;
   reset: () => void;
 }) {
   console.error(error);
@@ -99,8 +97,6 @@ function RootComponent() {
         </main>
 
         <SiteFooter />
-        <ChatBot />
-        <SampleRequestForm />
         <Toaster richColors position="top-center" />
 
         <a
@@ -108,7 +104,7 @@ function RootComponent() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-110 active:scale-95"
+          className="sps-wa fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-110 active:scale-95"
           style={{ backgroundColor: "#25D366" }}
         >
           <svg viewBox="0 0 24 24" className="h-7 w-7 fill-white">
@@ -120,3 +116,4 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
+

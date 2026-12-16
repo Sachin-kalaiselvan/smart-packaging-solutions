@@ -36,8 +36,8 @@
   --color-brand-leaf: var(--brand-leaf);
   --color-brand-lime: var(--brand-lime);
 
-  --font-display: "Sora", "Inter", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "SPS Display", "Inter", system-ui, sans-serif;
+  --font-sans: "SPS Display", "Inter", system-ui, sans-serif;
 
   --shadow-soft: 0 8px 30px -12px color-mix(in oklab, var(--brand-navy) 22%, transparent);
   --shadow-glow: 0 20px 60px -20px color-mix(in oklab, var(--brand-leaf) 45%, transparent);
@@ -173,3 +173,49 @@
   .animate-blob { animation: blob 14s ease-in-out infinite; }
 }
 
+
+
+@font-face{font-family:"SPS Display";src:url("/cinematic/manrope-400.woff") format("woff");font-style:normal;font-weight:100 500;font-display:swap}
+@font-face{font-family:"SPS Display";src:url("/cinematic/manrope-700.woff") format("woff");font-style:normal;font-weight:550 900;font-display:swap}
+:root{
+  --background:#f3f1e8;--foreground:#182117;--primary:#182517;--primary-foreground:#f7f8f0;--accent:#72891e;--accent-foreground:#fff;--muted:#e8eadd;--muted-foreground:#5c6656;--secondary:#e9ecdf;--secondary-foreground:#182117;--border:#d4d8ca;--input:#d4d8ca;--ring:#718640;--card:#fffdf6;--card-foreground:#182517;
+  --gradient-hero:linear-gradient(130deg,#f3f1e8,#e4e9d6);--gradient-brand:linear-gradient(130deg,#d6f44b,#b7dc48);--gradient-navy:linear-gradient(135deg,#152010,#0f170d);
+  --brand-navy:#182517;--brand-leaf:#768d29;--brand-lime:#d6f44b;--radius:.2rem;
+}
+body{font-family:"SPS Display",Inter,Arial,sans-serif}
+.premium-header{position:sticky;top:0;z-index:40;background:#10180f;color:#f7f7ee;border-bottom:1px solid #ffffff20;font-family:"SPS Display",Inter,Arial,sans-serif}
+.premium-nav-inner{width:min(100% - 112px,1550px);height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.premium-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f6f7ef;flex:none}
+.premium-brand img{width:45px;height:45px;border-radius:50%;object-fit:cover}
+.premium-brand strong{display:block;font-size:24px;line-height:1;letter-spacing:-.065em;font-weight:700}
+.premium-brand span{display:block;font-size:8px;letter-spacing:.12em;margin-top:4px;font-weight:700;color:#d8e4c9}
+.premium-desktop-nav{display:flex;gap:28px;align-items:center}
+.premium-desktop-nav a{font-size:13px;font-weight:600;text-decoration:none;color:#c5cfc0;white-space:nowrap;transition:color .2s}
+.premium-desktop-nav a:hover,.premium-desktop-nav a.is-active{color:#d6f44b}
+.premium-quote{padding:11px 17px;min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:20px;background:#d6f44b;color:#18200a;font-size:13px;font-weight:700;border-radius:2px;white-space:nowrap;text-decoration:none}
+.premium-quote:hover{background:#e3ff81}
+.premium-menu,.premium-mobile-nav{display:none}
+@media(max-width:1100px){.premium-nav-inner{width:calc(100% - 64px);gap:18px}.premium-desktop-nav{gap:20px}}
+@media(max-width:1040px){.premium-nav-inner{width:calc(100% - 36px)}.premium-desktop-nav,.premium-nav-inner>.premium-quote{display:none}.premium-menu{display:grid;place-items:center;cursor:pointer;padding:9px;background:none;color:#f4f5ec;border:1px solid #ffffff33;border-radius:2px}.premium-mobile-nav{display:grid;padding:8px 18px 20px;background:#10180f;border-top:1px solid #ffffff20}.premium-mobile-nav>a:not(.premium-quote){display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid #ffffff20;color:#edf2e5;font-size:15px}.premium-mobile-nav .premium-quote{margin-top:14px}}
+
+/* One layout grid for every page, header, content and footer. */
+:root{--sps-content:1440px;--sps-gutter:clamp(20px,4vw,64px);--sps-header:77px}
+.sps-container,.premium-nav-inner{width:min(var(--sps-content),calc(100% - 2 * var(--sps-gutter)));margin-inline:auto}
+.premium-nav-inner{height:calc(var(--sps-header) - 1px);gap:clamp(14px,2vw,28px)}
+.premium-desktop-nav{gap:clamp(13px,1.5vw,25px)}
+.premium-brand,.premium-quote{flex-shrink:0}
+.premium-header{isolation:isolate}
+@media(max-width:1100px){
+ .premium-desktop-nav,.premium-nav-inner>.premium-quote{display:none}
+ .premium-menu{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;background:none;color:#f4f5ec;border:1px solid #ffffff33;border-radius:2px}
+ .premium-mobile-nav{display:grid;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - var(--sps-header));overflow-y:auto;padding:8px var(--sps-gutter) 20px;background:#10180f;border-top:1px solid #ffffff20;box-shadow:0 15px 30px #0004}
+ .premium-mobile-nav>a:not(.premium-quote){display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid #ffffff20;color:#edf2e5;font-size:15px}
+ .premium-mobile-nav .premium-quote{margin-top:14px}
+}
+@media(max-width:800px){:root{--sps-header:65px;--sps-gutter:18px}.premium-brand img{width:38px;height:38px}.premium-brand strong{font-size:22px}.premium-brand span{font-size:7px}}
+@media(max-width:360px){:root{--sps-gutter:16px}}
+:where(a,button,input,textarea):focus-visible{outline:2px solid #88aa33;outline-offset:4px}
+/* Avoid covering mobile content with a floating icon; the menu and footer
+   expose the same WhatsApp action directly and the enquiry form still uses it. */
+@media(max-width:1100px){.sps-wa{display:none!important}}
+@media(max-width:800px){.quote-page input,.quote-page textarea{font-size:16px;min-height:44px}}

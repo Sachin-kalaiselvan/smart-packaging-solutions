@@ -1,84 +1,27 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
-import { Button } from "@/components/ui/button";
 
 const nav = [
-  { to: "/", label: "Home" },
+  { to: "/", label: "Home", hash: undefined },
   { to: "/products", label: "Products" },
+  { to: "/", label: "Industries", hash: "industries" },
+  { to: "/", label: "Box Studio", hash: "box-lab" },
   { to: "/services", label: "Services" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
-
-export function SiteHeader() {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/80 backdrop-blur-lg">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-3 group">
-          <img src={logo} alt="Smart Packaging Solutions" className="h-12 w-12 rounded-full object-cover ring-2 ring-accent/30 transition-transform group-hover:scale-105" />
-          <div className="hidden sm:block leading-tight">
-            <div className="font-display text-base font-bold text-primary">SMART</div>
-            <div className="text-[10px] font-semibold tracking-[0.18em] text-accent">PACKAGING SOLUTIONS</div>
-          </div>
-        </Link>
-
-        <nav className="hidden md:flex items-center gap-1">
-          {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              activeOptions={{ exact: n.to === "/" }}
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/75 transition hover:text-primary hover:bg-muted"
-              activeProps={{ className: "text-primary bg-muted" }}
-            >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link to="/contact" className="hidden sm:inline-flex">
-            <Button className="bg-gradient-brand text-accent-foreground shadow-soft hover:opacity-90">
-              Get a Quote
-            </Button>
-          </Link>
-          <button
-            className="md:hidden rounded-md p-2 text-foreground"
-            onClick={() => setOpen(!open)}
-            aria-label="Menu"
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      {open && (
-        <div className="md:hidden border-t border-border/60 bg-background">
-          <div className="flex flex-col px-4 py-3">
-            {nav.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium text-foreground/80 hover:bg-muted"
-              >
-                {n.label}
-              </Link>
-            ))}
-            <Link
-              to="/contact"
-              onClick={() => setOpen(false)}
-              className="mt-2 rounded-md bg-gradient-brand px-3 py-2 text-center text-sm font-semibold text-accent-foreground"
-            >
-              Get a Quote
-            </Link>
-          </div>
-        </div>
-      )}
-    </header>
-  );
+export function SiteHeader(){
+  const [open,setOpen]=useState(false);
+  useEffect(()=>{const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setOpen(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[]);
+  return <header className="premium-header">
+    <div className="premium-nav-inner">
+      <Link to="/" className="premium-brand" onClick={()=>setOpen(false)}><img src={logo} alt="" width={48} height={48}/><div><strong>SMART</strong><span>PACKAGING SOLUTIONS</span></div></Link>
+      <nav className="premium-desktop-nav" aria-label="Main navigation">{nav.map(n=><Link to={n.to} hash={"hash" in n?n.hash:undefined} key={n.label} activeOptions={{exact:n.to==="/"}} activeProps={{className:"hash" in n&&n.hash?"":"is-active"}}>{n.label}</Link>)}</nav>
+      <Link to="/contact" className="premium-quote">Get a quote <ArrowUpRight size={17}/></Link>
+      <button type="button" className="premium-menu" onClick={()=>setOpen(o=>!o)} aria-expanded={open} aria-controls="mobile-navigation" aria-label={open?"Close navigation":"Open navigation"}>{open?<X size={25}/>:<Menu size={25}/>}</button>
+    </div>
+    {open&&<nav className="premium-mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">{nav.map(n=><Link key={n.label} to={n.to} hash={"hash" in n?n.hash:undefined} onClick={()=>setOpen(false)}>{n.label}<ArrowUpRight size={17}/></Link>)}<a href="https://wa.me/919964462999?text=Hello%20Smart%20Packaging%20Solutions%2C%20I%20would%20like%20a%20quotation." target="_blank" rel="noopener noreferrer" onClick={()=>setOpen(false)}>Chat on WhatsApp <ArrowUpRight size={17}/></a><Link to="/contact" className="premium-quote" onClick={()=>setOpen(false)}>Get a quote <ArrowUpRight size={17}/></Link></nav>}
+  </header>;
 }
