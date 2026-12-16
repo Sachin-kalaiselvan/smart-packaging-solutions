@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Download, ImagePlus, RotateCcw, X, MoveHorizontal, ChevronLeft, ChevronRight } from "lucide-react";
 import type { BoxKind, BoardPly, CartonSpec, LabWorld } from "./world";
 import gsap from "gsap";
+import { trackEnquiryAction } from "@/seo/Analytics";
 
 const kinds:{id:BoxKind;label:string;detail:string}[]=[
  {id:"rsc",label:"Shipping carton",detail:"Regular slotted carton"},
@@ -68,6 +69,7 @@ export default function BoxStudio(){
    doc.setFontSize(10);doc.setTextColor(81,91,72);doc.text(doc.splitTextToSize("Concept specification only. Confirm dimensions, board grade, test strength, printing, artwork, MOQ, availability and price with the SPS team. No engineering certification or production drawing is implied.",174),18,y+8);
    doc.setFillColor(233,237,224);doc.rect(0,262,210,35,"F");doc.setTextColor(35,46,29);doc.setFontSize(10);doc.text("Bengaluru, Karnataka  |  +91 99644 62999",18,276);doc.text("smartpackagingsolutions.in",18,283);
    doc.save("SPS-packaging-specification.pdf");
+   trackEnquiryAction("Specification PDF downloaded");
   }catch(e){console.error(e);setDownloadError("PDF could not be created. Please use the quotation link instead.")}
   finally{setDownloading(false)}
  };

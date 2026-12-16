@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import "./cinematic.css";
 import { Reveal } from "@/components/Reveal";
+import { trackEnquiryAction } from "@/seo/Analytics";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -41,6 +42,7 @@ something great.</h1>
                 e.preventDefault();
                 const fields = new FormData(e.currentTarget);
                 const message = ["Packaging enquiry", "Name: " + fields.get("name"), "Company: " + fields.get("company"), "Email: " + fields.get("email"), "Phone: " + fields.get("phone"), "Requirements: " + fields.get("msg")].join("\n");
+                trackEnquiryAction("Quote enquiry opened");
                 window.location.assign("https://wa.me/919964462999?text=" + encodeURIComponent(message));
               }}
               className="rounded-none border border-border bg-card p-5 sm:p-8 shadow-soft"
@@ -51,30 +53,31 @@ something great.</h1>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
                   <Label htmlFor="name">Full name</Label>
-                  <Input id="name" name="name" required placeholder="Your name" />
+                  <Input id="name" name="name" autoComplete="name" maxLength={100} required placeholder="Your name" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="company">Company</Label>
-                  <Input id="company" name="company" placeholder="Company / Brand" />
+                  <Input id="company" name="company" autoComplete="organization" maxLength={120} placeholder="Company / Brand" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="email">Email</Label>
-                  <Input id="email" name="email" type="email" required placeholder="you@company.com" />
+                  <Input id="email" name="email" type="email" autoComplete="email" maxLength={254} required placeholder="you@company.com" />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="phone">Phone</Label>
-                  <Input id="phone" name="phone" type="tel" placeholder="+91 ..." />
+                  <Input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={32} placeholder="+91 ..." />
                 </div>
               </div>
 
               <div className="mt-4 space-y-1.5">
                 <Label htmlFor="msg">Tell us about your packaging needs</Label>
-                <Textarea id="msg" name="msg" required rows={5} value={requirements} onChange={e=>setRequirements(e.target.value)} placeholder="Box type, dimensions (L×W×H), quantity, printing requirements…" />
+                <Textarea id="msg" name="msg" required maxLength={1500} rows={5} value={requirements} onChange={e=>setRequirements(e.target.value)} placeholder="Box type, dimensions (L×W×H), quantity, printing requirements…" />
               </div>
 
               <Button type="submit" size="lg" className="mt-6 w-full bg-primary text-primary-foreground hover:opacity-90">
                 Continue to WhatsApp
               </Button>
+              <p className="mt-3 text-xs text-muted-foreground">By continuing, the details entered above will be included in a message on WhatsApp. <Link to="/privacy" className="underline">Privacy information</Link>.</p>
             </form>
           </Reveal>
 

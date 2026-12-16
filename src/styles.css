@@ -219,3 +219,6 @@ body{font-family:"SPS Display",Inter,Arial,sans-serif}
    expose the same WhatsApp action directly and the enquiry form still uses it. */
 @media(max-width:1100px){.sps-wa{display:none!important}}
 @media(max-width:800px){.quote-page input,.quote-page textarea{font-size:16px;min-height:44px}}
+
+.sps-skip-link{position:fixed;top:8px;left:8px;z-index:1000;padding:12px 18px;background:#10180f;color:white;border:2px solid #d6f44b;border-radius:4px;transform:translateY(-200%)}
+.sps-skip-link:focus{transform:translateY(0)}

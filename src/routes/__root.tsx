@@ -8,6 +8,8 @@ import {
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Toaster } from "@/components/ui/sonner";
+import { SiteSeo } from "@/seo/SiteSeo";
+import { WebsiteAnalytics } from "@/seo/Analytics";
 
 import "../styles.css";
 
@@ -90,9 +92,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <div className="flex min-h-screen flex-col">
+        <SiteSeo />
+        <WebsiteAnalytics />
+        <a href="#main-content" className="sps-skip-link">Skip to content</a>
         <SiteHeader />
 
-        <main className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1">
           <Outlet />
         </main>
 
