@@ -48,7 +48,7 @@ something great.</h1>
               className="rounded-none border border-border bg-card p-5 sm:p-8 shadow-soft"
             >
               <h2 className="font-display text-2xl font-bold text-primary">Request a quote</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Share your specs. This opens WhatsApp with your enquiry; review it and press Send there.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Share your specifications so we can prepare a quotation.</p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -77,7 +77,7 @@ something great.</h1>
               <Button type="submit" size="lg" className="mt-6 w-full bg-primary text-primary-foreground hover:opacity-90">
                 Continue to WhatsApp
               </Button>
-              <p className="mt-3 text-xs text-muted-foreground">By continuing, the details entered above will be included in a message on WhatsApp. <Link to="/privacy" className="underline">Privacy information</Link>.</p>
+              <p className="mt-3 text-xs text-muted-foreground">Your details will open in a WhatsApp message for you to review and send. <Link to="/privacy" className="underline">Privacy information</Link>.</p>
             </form>
           </Reveal>
 
